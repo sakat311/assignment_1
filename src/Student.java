@@ -1,23 +1,31 @@
-public class Student extends human {
-    private String  major;
-    private  float gpa;
+public final class Student extends Human implements IEatable { //
+    private String major;
+    private float gpa;
+    private final String studentTicket;
+    public static String universityName = "Astana IT University";
 
-    public static  String  universityName = "Astana IT University";
-
-    public Student (String name, int age, boolean isHappy, String major, float gpa) {
+    public Student (String name, int age, boolean isHappy, String major, float gpa, String ticket) {
         super(name, age, isHappy);
         this.major = major;
         this.gpa = gpa;
+        this.studentTicket = ticket;
     }
 
-    public String getMajor() { return major;}
-    public void setMajor(String major) {this.major = major; }
+    @Override
+    public void displayInfo() {
+        System.out.println("Student: " + name + ", Ticket: " + studentTicket);
+    }
 
-    public float getGpa() { return gpa; }
-    public void setGpa(float gps) { this.gpa = gpa; }
+
+    @Override public void eat() { System.out.println(name + " eats in canteen."); }
+    @Override public void drink() { System.out.println(name + " drinks tea."); }
+
+    public final void studyHard() {
+        System.out.println(name + " is studying very hard!");
+    }
 
     @Override
     public void performAction() {
-        System.out.println(getName() + " is studying " + major + " and preparing for exams.");;
+        System.out.println(getName() + " is studying " + major);
     }
 }
